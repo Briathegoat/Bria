@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>simple · separate pages</title>
+  <style>
+    /* ----- global reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #f4f7fc;
+      color: #0b1a2b;
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
+    }
+    .site {
+      max-width: 1000px;
+      width: 100%;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    /* ----- top navigation ----- */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.8rem;
+      align-items: baseline;
+      border-bottom: 2px solid #e9edf2;
+      padding-bottom: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .top-nav .brand {
+      font-weight: 600;
+      font-size: 1.4rem;
+      letter-spacing: -0.3px;
+      color: #0b1a2b;
+      margin-right: 1.2rem;
+    }
+    .top-nav a {
+      color: #1f3a5f;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.2rem 0.1rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.1s;
+    }
+    .top-nav a:hover {
+      border-bottom-color: #1f3a5f;
+    }
+    .top-nav a.active {
+      border-bottom-color: #1f3a5f;
+      color: #0b1a2b;
+    }
+
+    /* ----- page container (each page is a separate block) ----- */
+    .page {
+      display: none;          /* hidden by default */
+      animation: fade 0.2s ease;
+    }
+    .page.active {
+      display: block;         /* only active page is visible */
+    }
+
+    @keyframes fade {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    /* ----- content sections (text + photo areas) ----- */
+    .section {
+      background: #f9fbfd;
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 1.8rem;
+      border: 1px solid #eef2f7;
+    }
+    .section h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.2px;
+      color: #1e2f44;
+    }
+    .section p, .section li {
+      line-height: 1.6;
+      color: #1f3349;
+    }
+    .section img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 1rem;
+      margin: 0.75rem 0 0.25rem;
+      border: 1px solid #dde3ec;
+      background: #f0f3f8;
+    }
+    .photo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .photo-grid img {
+      flex: 1 1 120px;
+      max-width: 200px;
+      min-width: 90px;
+    }
+
+    /* ----- extra footer ----- */
+    .meta-note {
+      margin-top: 2.2rem;
+      font-size: 0.8rem;
+      color: #6e7f94;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1.2rem;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+<div class="site">
+
+  <!-- ====== NAVIGATION: home + 3 separate pages ====== -->
+  <nav class="top-nav">
+    <span class="brand">✦ simple</span>
+    <a href="#" class="active" data-page="home">home</a>
+    <a href="#" data-page="notes">notes</a>
+    <a href="#" data-page="gallery">gallery</a>
+    <a href="#" data-page="journal">journal</a>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 1: HOME (separate from the other three)              -->
+  <!-- ========================================================= -->
+  <div id="page-home" class="page active">
+    <div class="section">
+      <h3>📌 home</h3>
+      <p>This is the <strong>home page</strong>. It is completely separate from the other three pages.</p>
+      <p>You can write any text here, and add photos below.</p>
+      <div class="photo-grid">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='120' viewBox='0 0 200 120'%3E%3Crect width='200' height='120' fill='%23d9e2ef'/%3E%3Ctext x='20' y='70' font-family='system-ui' font-size='16' fill='%232f405a'%3E📷 home pic 1%3C/text%3E%3C/svg%3E" alt="home photo 1">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='120' viewBox='0 0 200 120'%3E%3Crect width='200' height='120' fill='%23cbd8ea'/%3E%3Ctext x='20' y='70' font-family='system-ui' font-size='16' fill='%232f405a'%3E📷 home pic 2%3C/text%3E%3C/svg%3E" alt="home photo 2">
+      </div>
+      <p style="margin-top:0.8rem; font-size:0.9rem; color:#3f5775;">⬆️ replace these with your own images.</p>
+    </div>
+    <div class="section">
+      <h3>✏️ welcome message</h3>
+      <p>This area is only for the home page. The other pages (notes, gallery, journal) have their own separate content.</p>
+      <p style="margin-top:0.6rem; background:white; padding:0.8rem 1rem; border-radius:0.8rem; border:1px solid #e2e9f2;">“The home page is the starting point — keep it simple.”</p>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 2: NOTES (separate)                                  -->
+  <!-- ========================================================= -->
+  <div id="page-notes" class="page">
+    <div class="section">
+      <h3>📓 notes</h3>
+      <p>This is the <strong>notes page</strong> — a separate page with its own text and photos.</p>
+      <ul style="margin:0.8rem 0 0 1.2rem; list-style:square; color:#1f3349;">
+        <li>note one: separate from home</li>
+        <li>note two: add a photo below</li>
+        <li>note three: each page is independent</li>
+      </ul>
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='120' viewBox='0 0 280 120'%3E%3Crect width='280' height='120' fill='%23b7c9e0'/%3E%3Ctext x='20' y='70' font-family='system-ui' font-size='18' fill='%231e2f44'%3E📸 notes photo%3C/text%3E%3C/svg%3E" alt="notes photo" style="max-width:100%; margin-top:0.8rem;">
+    </div>
+    <div class="section">
+      <h3>📝 writing space (notes)</h3>
+      <p>This content belongs exclusively to the notes page. It does not appear on home, gallery, or journal.</p>
+      <p style="background:white; padding:0.8rem; border-radius:0.8rem; margin-top:0.6rem; border:1px solid #e2e9f2;">📌 notes are separate — keep your ideas organized.</p>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 3: GALLERY (separate)                                -->
+  <!-- ========================================================= -->
+  <div id="page-gallery" class="page">
+    <div class="section">
+      <h3>🖼️ gallery</h3>
+      <p>This is the <strong>gallery page</strong> — a separate page for images.</p>
+      <div class="photo-grid">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120'%3E%3Crect width='180' height='120' fill='%23a8bbd4'/%3E%3Ctext x='20' y='70' font-family='system-ui' font-size='16' fill='%231e2f44'%3E🌅 gallery 1%3C/text%3E%3C/svg%3E" alt="gallery img 1">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120'%3E%3Crect width='180' height='120' fill='%239eb2cc'/%3E%3Ctext x='20' y='70' font-family='system-ui' font-size='16' fill='%231e2f44'%3E🌲 gallery 2%3C/text%3E%3C/svg%3E" alt="gallery img 2">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120'%3E%3Crect width='180' height='120' fill='%238da3c0'/%3E%3Ctext x='20' y='70' font-family='system-ui' font-size='16' fill='%231e2f44'%3E🌊 gallery 3%3C/text%3E%3C/svg%3E" alt="gallery img 3">
+      </div>
+      <p style="margin-top:0.8rem;">⬆️ gallery photos are separate from the home page.</p>
+    </div>
+    <div class="section">
+      <h3>📸 gallery description</h3>
+      <p>This text is only visible on the gallery page. It is not shared with home, notes, or journal.</p>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 4: JOURNAL (separate)                                -->
+  <!-- ========================================================= -->
+  <div id="page-journal" class="page">
+    <div class="section">
+      <h3>📖 journal</h3>
+      <p>This is the <strong>journal page</strong> — a separate space for your entries.</p>
+      <div style="background:white; padding:1rem; border-radius:1rem; border:1px solid #e2e9f2; margin:0.8rem 0;">
+        <p style="font-style:italic;">“Journal entries live here — separate from the rest.”</p>
+        <p style="font-size:0.9rem; color:#3f5775;">— journal, 2026</p>
+      </div>
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='130' viewBox='0 0 300 130'%3E%3Crect width='300' height='130' fill='%23bccfe3'/%3E%3Ctext x='20' y='75' font-family='system-ui' font-size='18' fill='%231e2f44'%3E📓 journal photo%3C/text%3E%3C/svg%3E" alt="journal photo" style="max-width:100%; margin-top:0.5rem;">
+    </div>
+    <div class="section">
+      <h3>🖊️ journal entry</h3>
+      <p>This writing area is exclusive to the journal page. It does not appear anywhere else.</p>
+      <p style="background:white; padding:0.8rem; border-radius:0.8rem; border:1px solid #e2e9f2; margin-top:0.6rem;">✨ “Each page has its own story — keep them separate.”</p>
+    </div>
+  </div>
+
+  <!-- small footer -->
+  <div class="meta-note">
+    ⚡ home + 3 separate pages · each with text & photos
+  </div>
+</div>
+
+<!-- ====== SIMPLE JAVASCRIPT: switch between separate pages ====== -->
+<script>
+  (function() {
+    const navLinks = document.querySelectorAll('.top-nav a[data-page]');
+    // get all page elements
+    const pages = {
+      home: document.getElementById('page-home'),
+      notes: document.getElementById('page-notes'),
+      gallery: document.getElementById('page-gallery'),
+      journal: document.getElementById('page-journal')
+    };
+
+    function showPage(pageId) {
+      // hide all pages
+      Object.values(pages).forEach(p => p.classList.remove('active'));
+      // show the selected one
+      if (pages[pageId]) pages[pageId].classList.add('active');
+      // update nav active class
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.dataset.page === pageId) link.classList.add('active');
+      });
+    }
+
+    // attach click events
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const pageId = this.dataset.page;
+        if (pageId && pages[pageId]) {
+          showPage(pageId);
+        }
+      });
+    });
+
+    // (optional) ensure home is active if no hash – but we already have class="active" on home link & page
+    // everything works out of the box.
+  })();
+</script>
+</body>
+</html>
